@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somera — Clinical Supplementation for GLP-1 Users</title>
+    <meta name="description" content="The clinical layer your GLP-1 regimen is missing. Structured daily supplementation to protect muscle, nutrients, and long-term health.">
+    
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1553802795918226');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1553802795918226&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Garamond', serif;
+            background: #FDFAF6;
+            color: #2C2418;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 400;
+            margin-bottom: 24px;
+            color: #2C2418;
+            line-height: 1.2;
+        }
+        
+        .hero .subhead {
+            font-size: 1.25rem;
+            color: #5C4D3A;
+            max-width: 600px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        
+        .email-form {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        .email-input {
+            flex: 1;
+            padding: 16px 20px;
+            border: 2px solid #2C2418;
+            background: white;
+            font-size: 16px;
+            font-family: inherit;
+        }
+        
+        .cta-button {
+            padding: 16px 32px;
+            background: #2C2418;
+            color: #FDFAF6;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+        
+        .cta-button:hover {
+            background: #3d3020;
+        }
+        
+        .cta-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Problem Section */
+        .problem {
+            padding: 80px 20px;
+            background: white;
+        }
+        
+        .section-header {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 60px;
+            color: #2C2418;
+        }
+        
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .pillar h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            color: #2C2418;
+        }
+        
+        .pillar p {
+            color: #5C4D3A;
+            line-height: 1.7;
+        }
+        
+        /* Stats Block */
+        .stats {
+            padding: 80px 20px;
+            background: #2C2418;
+            color: #FDFAF6;
+        }
+        
+        .stats .section-header {
+            color: #FDFAF6;
+        }
+        
+        .stat-grid {
+            display: grid;
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #C4A882;
+        }
+        
+        .stat-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        
+        .stat-source {
+            font-size: 0.85rem;
+            color: #A08E76;
+            font-style: italic;
+        }
+        
+        /* What Somera Is */
+        .about {
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .about p {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+            color: #5C4D3A;
+            line-height: 1.7;
+        }
+        
+        /* Bottom CTA */
+        .bottom-cta {
+            padding: 80px 20px;
+            background: #F5F0E8;
+            text-align: center;
+        }
+        
+        .bottom-cta h2 {
+            font-size: 2rem;
+            margin-bottom: 24px;
+        }
+        
+        .benefits {
+            max-width: 500px;
+            margin: 0 auto 40px;
+            text-align: left;
+        }
+        
+        .benefits li {
+            margin-bottom: 16px;
+            color: #5C4D3A;
+            font-size: 1.1rem;
+        }
+        
+        .benefits strong {
+            color: #2C2418;
+        }
+        
+        /* Footer */
+        .footer {
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #A08E76;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Success Message */
+        .success-message {
+            display: none;
+            padding: 16px;
+            background: #C4A882;
+            color: white;
+            text-align: center;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .email-form {
+                flex-direction: column;
+            }
+            
+            .cta-button {
+                width: 100%;
+            }
+            
+            .pillars {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>The clinical layer your GLP-1 regimen is missing.</h1>
+            <p class="subhead">Your medication handles the weight. Somera handles what weight loss leaves behind — muscle, nutrients, and the health markers no one's tracking.</p>
+            
+            <form id="waitlistForm" class="email-form">
+                <input 
+                    type="email" 
+                    id="emailInput"
+                    class="email-input" 
+                    placeholder="Enter your email" 
+                    required
+                >
+                <button type="submit" class="cta-button">Join the Waitlist</button>
+            </form>
+            
+            <div id="successMessage" class="success-message"></div>
+        </div>
+    </section>
+    
+    <!-- Problem Section -->
+    <section class="problem">
+        <div class="container">
+            <h2 class="section-header">What your GLP-1 medication wasn't designed to protect.</h2>
+            
+            <div class="pillars">
+                <div class="pillar">
+                    <h3>Muscle Loss</h3>
+                    <p>Appetite suppression means eating less. Eating less means inadequate protein. Inadequate protein means your body breaks down muscle for fuel — even while the scale keeps dropping. The weight you're losing isn't just fat.</p>
+                </div>
+                
+                <div class="pillar">
+                    <h3>Nutrient Gaps</h3>
+                    <p>At 1,000–1,400 calories a day, hitting your recommended daily intake for essential nutrients becomes nearly impossible. Magnesium, B12, zinc, potassium — the building blocks your body needs don't disappear from the requirements list just because your appetite did.</p>
+                </div>
+                
+                <div class="pillar">
+                    <h3>What Comes Next</h3>
+                    <p>Bone mineral density. Metabolic adaptation. Hormonal balance. The long-term considerations of rapid weight loss are real, documented, and largely unaddressed by the current standard of care. The research is there. The support hasn't been — until now.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats Block -->
+    <section class="stats">
+        <div class="container">
+            <h2 class="section-header">The research is clear.</h2>
+            
+            <div class="stat-grid">
+                <div class="stat-item">
+                    <div class="stat-number">~40%</div>
+                    <p class="stat-text">of weight lost on semaglutide may come from lean body mass, not fat.</p>
+                    <p class="stat-source">Source: Wilding JPH et al. "Once-Weekly Semaglutide in Adults with Overweight or Obesity." New England Journal of Medicine, 2021 (STEP 1 Trial — body composition sub-analysis).</p>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number">Majority</div>
+                    <p class="stat-text">Diets below 1,500 calories/day fail to meet the RDA for the majority of essential micronutrients without supplementation.</p>
+                    <p class="stat-source">Source: Calton JB. "Prevalence of micronutrient deficiency in popular diet plans." Journal of the International Society of Sports Nutrition, 2010.</p>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number">68 weeks</div>
+                    <p class="stat-text">GLP-1 receptor agonist users showed measurable reductions in bone mineral density over 68-week treatment periods.</p>
+                    <p class="stat-source">Source: Body composition and bone health data reported across STEP clinical trial program (Rubino DM et al., JAMA, 2022).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- What Somera Is -->
+    <section class="about">
+        <div class="container">
+            <h2 class="section-header">Not a multivitamin. A clinical daily packet.</h2>
+            
+            <p>Somera is structured daily supplementation built specifically for the nutritional reality of GLP-1 medication use. Every ingredient is selected for a reason. Every dose is informed by published research. No proprietary blends. No filler. No guesswork.</p>
+            
+            <p>One daily packet. Muscle support. Nutrient replenishment. Long-term protection.*</p>
+        </div>
+    </section>
+    
+    <!-- Bottom CTA -->
+    <section class="bottom-cta">
+        <div class="container">
+            <h2>Be first. Lock your price.</h2>
+            
+            <p style="max-width: 600px; margin: 0 auto 30px; color: #5C4D3A;">Somera is launching to founding members first. Join the waitlist now and you'll get:</p>
+            
+            <ul class="benefits">
+                <li><strong>Early access</strong> before public launch</li>
+                <li><strong>Founding member pricing</strong> — locked in, yours to keep</li>
+                <li><strong>First look</strong> at the research behind every ingredient</li>
+            </ul>
+            
+            <p style="max-width: 600px; margin: 0 auto 40px; color: #5C4D3A;">The first production run is limited. The waitlist is how you hold your spot.</p>
+            
+            <form id="waitlistFormBottom" class="email-form" style="max-width: 500px;">
+                <input 
+                    type="email" 
+                    id="emailInputBottom"
+                    class="email-input" 
+                    placeholder="Enter your email" 
+                    required
+                >
+                <button type="submit" class="cta-button">Claim Your Spot</button>
+            </form>
+            
+            <div id="successMessageBottom" class="success-message"></div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <p>*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
+    </footer>
+    
+    <script>
+        // Supabase configuration
+        const SUPABASE_URL = 'https://kkqksvntcmrtoefboikn.supabase.co';
+        const SUPABASE_ANON_KEY = 'PLACEHOLDER_KEY'; // This will need to be updated
+        
+        async function submitToWaitlist(email, formId) {
+            const successMsg = document.getElementById(formId === 'waitlistForm' ? 'successMessage' : 'successMessageBottom');
+            const button = event.target.querySelector('.cta-button');
+            
+            try {
+                button.disabled = true;
+                button.textContent = 'Submitting...';
+                
+                const response = await fetch(`${SUPABASE_URL}/rest/v1/waitlist`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': SUPABASE_ANON_KEY,
+                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                        'Prefer': 'return=minimal'
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        created_at: new Date().toISOString()
+                    })
+                });
+                
+                if (response.ok || response.status === 201) {
+                    // Track conversion in Meta Pixel
+                    if (typeof fbq !== 'undefined') {
+                        fbq('track', 'Lead', {content_name: 'Waitlist Signup'});
+                    }
+                    
+                    successMsg.textContent = "You're on the list! Check your email for next steps.";
+                    successMsg.classList.add('show');
+                    event.target.reset();
+                } else {
+                    throw new Error('Submission failed');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                successMsg.textContent = 'Something went wrong. Please try again.';
+                successMsg.classList.add('show');
+            } finally {
+                button.disabled = false;
+                button.textContent = formId === 'waitlistForm' ? 'Join the Waitlist' : 'Claim Your Spot';
+            }
+        }
+        
+        document.getElementById('waitlistForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('emailInput').value;
+            await submitToWaitlist(email, 'waitlistForm');
+        });
+        
+        document.getElementById('waitlistFormBottom').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('emailInputBottom').value;
+            await submitToWaitlist(email, 'waitlistFormBottom');
+        });
+    </script>
+</body>
+</html>
